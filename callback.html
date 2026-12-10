@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Account connected — Evolution AI</title>
+<link rel="icon" href="icone.jpg">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <img src="icone.jpg" alt="Evolution AI">
+  <a href="index.html">Evolution AI</a>
+</header>
+<main>
+  <h1 id="titulo">Connecting your account…</h1>
+  <div class="card" id="ok" hidden>
+    <p>Copy the code below and paste it in the Evolution AI dashboard to finish. The code expires in a few minutes.</p>
+    <code id="codigo"></code>
+    <button id="copiar" type="button">Copy code</button>
+    <p class="data" id="copiado" hidden>Copied.</p>
+  </div>
+  <div class="card" id="erro" hidden>
+    <p id="msg"></p>
+  </div>
+</main>
+<script>
+const q = new URLSearchParams(location.search);
+const code = q.get('code');
+if (code) {
+  document.getElementById('titulo').textContent = 'Account authorized';
+  document.getElementById('codigo').textContent = code;
+  document.getElementById('ok').hidden = false;
+  document.getElementById('copiar').onclick = async () => {
+    await navigator.clipboard.writeText(code);
+    document.getElementById('copiado').hidden = false;
+  };
+} else {
+  document.getElementById('titulo').textContent = 'Not connected';
+  document.getElementById('msg').textContent = q.get('error_description') || q.get('error') || 'No authorization code was received. Please try again from the dashboard.';
+  document.getElementById('erro').hidden = false;
+}
+</script>
+</body>
+</html>
